@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>오늘 뭐 먹지 - 검색 결과</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700;800&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet"/>
+<script src="assets/tailwind-config.js"></script>
+<link rel="stylesheet" href="assets/styles.css"/>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-[90px] md:pb-12 pt-[120px] font-sans antialiased">
+<!-- TopAppBar & Filter Sub-bar (results/loading/empty/error 4개 상태에 공통) -->
+<header class="fixed top-0 w-full z-50">
+<div class="bg-surface shadow-sm flex justify-between items-center px-container-margin py-base w-full">
+<button id="back-btn" class="text-on-surface-variant hover:opacity-80 transition-opacity active:scale-95 flex items-center p-2 rounded-full hover:bg-surface-container" aria-label="뒤로가기">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;" aria-hidden="true">arrow_back</span>
+</button>
+<h1 class="text-headline-md font-headline-md font-bold text-primary">검색 결과</h1>
+<button id="change-condition-btn" class="text-primary hover:opacity-80 transition-opacity active:scale-95 text-label-md font-label-md">
+                조건 변경
+            </button>
+</div>
+<div class="bg-surface-container-low px-container-margin py-3 flex justify-between items-center shadow-[0_1px_2px_rgba(0,0,0,0.05)] border-b border-surface-container-highest">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-sm" aria-hidden="true">location_on</span>
+<span id="filter-summary-text" class="text-body-md font-body-md text-on-surface">-</span>
+</div>
+<a id="back-to-condition-link" class="text-primary font-label-md text-label-md flex items-center hover:underline" href="index.html">
+                조건 다시 선택
+            </a>
+</div>
+</header>
+
+<!-- ===== 상태 1: 로딩 ===== -->
+<section id="state-loading" class="hidden" aria-live="polite">
+<main class="px-container-margin">
+<div class="flex flex-col items-center justify-center py-stack-md animate-pulse">
+<div class="spinner-ring mb-4"></div>
+<p class="text-body-lg font-body-lg text-primary font-bold">맛집을 찾고 있어요...</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-stack-md max-w-lg md:max-w-3xl lg:max-w-6xl mx-auto mt-base">
+<div class="bg-surface rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.08)] border border-surface-variant flex flex-col">
+<div class="w-full h-48 skeleton-shimmer"></div>
+<div class="p-card-padding flex flex-col gap-stack-sm">
+<div class="h-6 w-3/4 rounded skeleton-shimmer"></div>
+<div class="h-4 w-1/2 rounded skeleton-shimmer"></div>
+<div class="flex gap-2 mt-2">
+<div class="h-8 w-16 rounded-full skeleton-shimmer"></div>
+<div class="h-8 w-20 rounded-full skeleton-shimmer"></div>
+</div>
+</div>
+</div>
+<div class="bg-surface rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.08)] border border-surface-variant flex flex-col">
+<div class="w-full h-48 skeleton-shimmer"></div>
+<div class="p-card-padding flex flex-col gap-stack-sm">
+<div class="h-6 w-2/3 rounded skeleton-shimmer"></div>
+<div class="h-4 w-full rounded skeleton-shimmer"></div>
+<div class="flex gap-2 mt-2">
+<div class="h-8 w-24 rounded-full skeleton-shimmer"></div>
+<div class="h-8 w-16 rounded-full skeleton-shimmer"></div>
+</div>
+</div>
+</div>
+<div class="bg-surface rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.08)] border border-surface-variant flex flex-col">
+<div class="w-full h-48 skeleton-shimmer"></div>
+<div class="p-card-padding flex flex-col gap-stack-sm">
+<div class="h-6 w-5/6 rounded skeleton-shimmer"></div>
+<div class="h-4 w-1/3 rounded skeleton-shimmer"></div>
+<div class="flex gap-2 mt-2">
+<div class="h-8 w-20 rounded-full skeleton-shimmer"></div>
+<div class="h-8 w-20 rounded-full skeleton-shimmer"></div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</section>
+
+<!-- ===== 상태 2: 목록 ===== -->
+<section id="state-list" class="hidden">
+<main class="px-container-margin flex flex-col gap-stack-md mx-auto mt-stack-md">
+<div id="results-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-stack-md max-w-lg md:max-w-3xl lg:max-w-6xl mx-auto w-full">
+<!-- app-results.js가 card-template을 복제해 채운다 -->
+</div>
+<div id="load-more-btn-wrap" class="flex justify-center mt-4 hidden">
+<button id="load-more-btn" class="text-primary flex flex-col items-center gap-1 hover:opacity-80 transition-opacity p-4 rounded-full hover:bg-surface-container-low">
+<span class="font-label-md text-label-md">더 보기</span>
+<span class="material-symbols-outlined" aria-hidden="true">expand_more</span>
+</button>
+</div>
+</main>
+</section>
+
+<!-- 카드 1개 템플릿 (Stitch 결과 카드 마크업 그대로) -->
+<template id="card-template">
+<article class="bg-surface rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.08)] border border-surface-variant active:scale-[0.98] transition-transform duration-200">
+<div class="relative h-48 w-full bg-surface-container-highest">
+<img data-field="image" alt="" class="w-full h-full object-cover"/>
+<button data-action="favorite" class="absolute top-4 right-4 bg-white/80 p-2 rounded-full backdrop-blur-sm shadow-sm hover:scale-110 transition-transform" aria-label="즐겨찾기">
+<span class="material-symbols-outlined text-secondary-container" style="font-variation-settings: 'FILL' 0;" aria-hidden="true">favorite</span>
+</button>
+</div>
+<div class="p-card-padding flex flex-col gap-stack-sm">
+<div class="flex justify-between items-start">
+<h2 data-field="name" class="text-headline-md font-headline-md text-on-surface"></h2>
+<span data-field="category" class="bg-surface-container px-3 py-1 rounded-full text-label-sm font-label-sm text-on-surface-variant border border-outline-variant"></span>
+</div>
+<div class="flex items-start gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm pt-1" aria-hidden="true">map</span>
+<p data-field="address" class="text-body-md font-body-md"></p>
+</div>
+<div class="h-px bg-surface-container-highest w-full my-2"></div>
+<div class="flex gap-4">
+<button data-action="call" type="button" class="flex-1 bg-surface border-2 border-primary text-primary rounded-xl py-3 flex items-center justify-center gap-2 hover:bg-primary/5 transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-sm" aria-hidden="true">call</span> 전화걸기
+</button>
+<button data-action="map" type="button" class="flex-1 bg-primary text-on-primary rounded-xl py-3 flex items-center justify-center gap-2 hover:bg-primary-container transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-sm" aria-hidden="true">map</span> 지도보기
+</button>
+</div>
+</div>
+</article>
+</template>
+
+<!-- ===== 상태 3: 결과 없음 ===== -->
+<section id="state-empty" class="hidden" aria-live="polite">
+<main class="flex flex-col items-center justify-center px-container-margin py-stack-lg text-center max-w-lg mx-auto">
+<div class="w-64 h-64 mb-stack-md rounded-full bg-surface-container-low overflow-hidden shadow-[0_4px_24px_rgba(0,0,0,0.08)]">
+<img alt="검색 결과가 없을 때 표시되는 빈 접시와 돋보기 일러스트" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVP5Ko1Sr1LMfT9PbbVlETwd__1CKVpzFDdCH6b028h12vdnFJTLR19F1Fnm8ojZC6o51wQ4WMaGMdoOZ1hLnWAqEuZyKBteR0DhIO_px8UEVA1zd6MhC--eSjDX82MrKq8S5IJE-1OB_n8JlC18IDI6IbQqGfvSpRNyqa4e0tby0uyVx0IPWfbqZgxQMDfdiuMTgExUslMDYfPvf43lDHQqe3D2TKXTSYryuaGLlbdxLjeN-Hg-q4hK6gtVFmB_nd_aaEOxkEX1qX"/>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background mb-stack-sm">해당 조건의 식당이 없습니다</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-stack-lg">다른 키워드나 카테고리를 선택해보세요</p>
+<button id="empty-reset-btn" type="button" class="bg-primary text-on-primary font-label-md text-label-md px-8 py-4 rounded-xl w-full max-w-[280px] shadow-[0_4px_12px_rgba(0,0,0,0.2)] active:scale-95 transition-all duration-200">
+            조건 다시 선택
+        </button>
+</main>
+</section>
+
+<!-- ===== 상태 4: 에러 ===== -->
+<section id="state-error" class="hidden" role="alert">
+<main class="flex flex-col items-center justify-center px-container-margin py-stack-lg max-w-lg mx-auto">
+<div class="mb-stack-lg max-w-xs mx-auto">
+<img alt="" aria-hidden="true" class="w-full h-auto object-contain drop-shadow-md" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxkcxnS-IPEFAGFDfS0hga7A4QKgLjZszCHjmCl3VPwPC-Xael2n7-tD89nl07iwOXkzMenyzYIs16XkGODcWomyiObPAu1KUDBd2aaKgJfviVXPTY2Isdjvbpm-BoVuN_MtgcvRGU1bpTAOFJXSEBoskjLpEuOzUnz0Z5l1UFIWCu-uHPUI3vIk9zJxkOhSajkq1AKh0F4t-rH-4rpy0RhVWSSzJcxB_QRKOE7QiEJR7IUtg3OhHBvuZtyBxUmjcY4Vl12ZKlOeGw"/>
+</div>
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface mb-stack-sm text-center">
+            식당 정보를 불러오지 못했습니다
+        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant text-center mb-stack-lg max-w-sm">
+            네트워크 연결을 확인하고 다시 시도해주세요
+        </p>
+<button id="retry-btn" type="button" class="flex items-center justify-center gap-2 bg-primary text-on-primary font-label-md text-label-md font-bold rounded-xl px-8 py-4 hover:opacity-90 active:scale-[0.98] transition-all shadow-[0_4px_12px_rgba(0,0,0,0.2)] mx-auto">
+<span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+<span>다시 시도</span>
+</button>
+</main>
+</section>
+
+<!-- 출처 표기 (PRD 10절, 모든 상태에서 상시 노출) -->
+<footer class="mt-stack-lg mb-stack-md px-container-margin text-center pb-8">
+<p class="text-label-sm font-label-sm text-outline">
+            자료 제공: 카카오 로컬 API (Kakao Developers) · 정보가 실제와 다를 수 있습니다.
+        </p>
+</footer>
+
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe pt-2 bg-surface shadow-[0_-4px_12px_0_rgba(0,0,0,0.08)] rounded-t-xl pb-4 md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high rounded-full active:scale-[0.98] transition-all duration-200" href="index.html">
+<span class="material-symbols-outlined text-2xl mb-1" style="font-variation-settings: 'FILL' 0;" aria-hidden="true">home</span>
+<span class="text-label-sm font-label-sm">홈</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-2xl mb-1" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">search</span>
+<span class="text-label-sm font-label-sm font-bold">검색</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high rounded-full active:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-2xl mb-1" style="font-variation-settings: 'FILL' 0;" aria-hidden="true">favorite</span>
+<span class="text-label-sm font-label-sm">찜</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high rounded-full active:scale-[0.98] transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-2xl mb-1" style="font-variation-settings: 'FILL' 0;" aria-hidden="true">person</span>
+<span class="text-label-sm font-label-sm">내 정보</span>
+</a>
+</nav>
+
+<script src="assets/categories.js"></script>
+<script src="assets/storage.js"></script>
+<script src="assets/mock-data.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/app-results.js"></script>
+</body></html>

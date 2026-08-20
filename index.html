@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>오늘 뭐 먹지 - Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700;800&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet"/>
+<script src="assets/tailwind-config.js"></script>
+<link rel="stylesheet" href="assets/styles.css"/>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-[80px] md:pb-8">
+<!-- TopAppBar -->
+<header class="w-full sticky top-0 z-50 bg-surface dark:bg-surface-dim flex justify-between items-center px-container-margin py-base max-w-full">
+<button class="w-12 h-12 flex items-center justify-center text-primary dark:text-primary-fixed-dim hover:bg-primary/5 dark:hover:bg-primary-container/10 transition-colors rounded-full active:scale-98 transition-transform duration-200" aria-label="메뉴">
+<span class="material-symbols-outlined" aria-hidden="true">menu</span>
+</button>
+<h1 class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed-dim">오늘 뭐 먹지</h1>
+<button class="w-12 h-12 flex items-center justify-center text-primary dark:text-primary-fixed-dim hover:bg-primary/5 dark:hover:bg-primary-container/10 transition-colors rounded-full active:scale-98 transition-transform duration-200" aria-label="장바구니">
+<span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+</button>
+</header>
+<!-- Main Content Area -->
+<main class="px-container-margin py-stack-md flex flex-col gap-stack-lg max-w-3xl mx-auto">
+<!-- Header Section -->
+<section class="flex flex-col gap-base">
+<h2 class="text-headline-lg-mobile font-headline-lg-mobile text-on-surface">어디서 식사하시나요?</h2>
+<p class="text-body-md font-body-md text-on-surface-variant">원하시는 지역과 메뉴를 선택해주세요.</p>
+</section>
+<!-- Form Section -->
+<section class="flex flex-col gap-stack-md">
+<!-- Keyword Search Input -->
+<div class="flex flex-col gap-stack-sm">
+<label class="text-label-md font-label-md text-on-surface" for="keyword-input">키워드 검색</label>
+<input id="keyword-input" type="text" placeholder="예: 강남 파스타, 조용한 혼밥집" class="w-full h-[56px] px-4 rounded-xl bg-surface border border-outline-variant text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:outline-none transition-colors"/>
+</div>
+<!-- Food Category Selection -->
+<div class="flex flex-col gap-stack-sm">
+<label class="text-label-md font-label-md text-on-surface" id="category-label">음식 카테고리</label>
+<div id="category-chips" class="flex flex-wrap gap-base" role="radiogroup" aria-labelledby="category-label">
+<!-- app-home.js가 categories.js 기반으로 칩을 렌더링 -->
+</div>
+</div>
+</section>
+<!-- Action Buttons -->
+<div class="flex gap-gutter w-full mt-auto pt-stack-md">
+<button id="reset-btn" type="button" class="flex-1 h-[56px] rounded-xl border-2 border-primary text-primary font-bold text-label-md font-label-md flex items-center justify-center bg-surface hover:bg-primary/5 transition-colors">초기화</button>
+<button id="search-btn" type="button" class="flex-[2] h-[56px] rounded-xl bg-surface-variant text-on-surface-variant opacity-50 cursor-not-allowed font-bold text-label-md font-label-md flex items-center justify-center" disabled>맛집 찾기</button>
+</div>
+<!-- Footer Text -->
+<p class="text-center text-[10px] text-outline mt-stack-lg">자료 제공: 카카오 로컬 API (Kakao Developers)</p>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 bg-surface dark:bg-surface-dim rounded-t-xl shadow-[0_-4px_12px_rgba(0,0,0,0.08)] md:hidden">
+<!-- Home (Active) -->
+<a href="index.html" class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim font-bold hover:text-primary-container dark:hover:text-primary-fixed-dim transition-all active:scale-95 duration-150 gap-1 w-16">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">home</span>
+<span class="text-label-sm font-label-sm">Home</span>
+</a>
+<!-- Search -->
+<a href="#" class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:text-primary-container dark:hover:text-primary-fixed-dim transition-all active:scale-95 duration-150 gap-1 w-16">
+<span class="material-symbols-outlined" aria-hidden="true">search</span>
+<span class="text-label-sm font-label-sm">Search</span>
+</a>
+<!-- Favorites -->
+<a href="#" class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:text-primary-container dark:hover:text-primary-fixed-dim transition-all active:scale-95 duration-150 gap-1 w-16">
+<span class="material-symbols-outlined" aria-hidden="true">favorite</span>
+<span class="text-label-sm font-label-sm">Favorites</span>
+</a>
+<!-- My Page -->
+<a href="#" class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:text-primary-container dark:hover:text-primary-fixed-dim transition-all active:scale-95 duration-150 gap-1 w-16">
+<span class="material-symbols-outlined" aria-hidden="true">person</span>
+<span class="text-label-sm font-label-sm">My Page</span>
+</a>
+</nav>
+<script src="assets/categories.js"></script>
+<script src="assets/storage.js"></script>
+<script src="assets/app-home.js"></script>
+</body></html>

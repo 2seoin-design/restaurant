@@ -1,0 +1,13 @@
+{
+  "name": "onul-mwo-meokji",
+  "version": "1.0.0",
+  "private": true,
+  "description": "지역별 맛집 찾기 웹사이트 - 정적 프론트엔드 + API 프록시 서버",
+  "scripts": {
+    "start": "node --env-file=.env server/index.js",
+    "dev": "node --env-file=.env --watch server/index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
