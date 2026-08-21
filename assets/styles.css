@@ -71,3 +71,33 @@ input:focus-visible {
     color: #ffffff;
     border-color: #ff385c;
 }
+
+/* AI 총평 말풍선 (results.html AI 분석 영역): 구름 느낌의 말풍선 - 울퉁불퉁한 border-radius +
+   꼬리. surface-variant(#f7f7f7)/primary(#ff385c) 색을 그대로 리터럴로 옮김(위 주석과 동일한 이유). */
+.cloud-bubble {
+    position: relative;
+    background: #f7f7f7;
+    border: 1px solid #dddddd;
+    border-radius: 55% 45% 60% 40% / 45% 55% 45% 55%;
+    padding: 20px 24px;
+}
+.cloud-bubble::before,
+.cloud-bubble::after {
+    content: "";
+    position: absolute;
+    background: #f7f7f7;
+    border: 1px solid #dddddd;
+    border-radius: 50%;
+}
+.cloud-bubble::before {
+    width: 18px;
+    height: 18px;
+    left: 28px;
+    bottom: -10px;
+}
+.cloud-bubble::after {
+    width: 10px;
+    height: 10px;
+    left: 16px;
+    bottom: -16px;
+}

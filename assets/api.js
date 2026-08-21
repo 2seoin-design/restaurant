@@ -42,3 +42,40 @@ async function searchRestaurants(params) {
     }
     return res.json();
 }
+
+/**
+ * 가게 이름/좌표로 구글 리뷰를 조회한다. (server/index.js의 /api/reviews 프록시 경유)
+ * @param {{name: string, lat: number, lng: number}} params
+ * @returns {Promise<{found: boolean, rating?: number|null, userRatingCount?: number, mapsUri?: string, reviews?: any[]}>}
+ */
+async function fetchGoogleReviews(params) {
+    const searchParams = new URLSearchParams({
+        name: params.name,
+        lat: String(params.lat),
+        lng: String(params.lng)
+    });
+    const res = await fetch("/api/reviews?" + searchParams.toString());
+    if (!res.ok) {
+        const body = await res.json().catch(function () { return {}; });
+        throw new Error(body.error || ("API 요청 실패: " + res.status));
+    }
+    return res.json();
+}
+
+/**
+ * 구글 리뷰 목록을 제미나이에 넘겨 감정 분류/키워드/한줄요약을 받는다.
+ * @param {Array<{rating?: number, text: string}>} reviews
+ * @returns {Promise<{sentimentCounts: {positive:number,neutral:number,negative:number}, keywords: Array<{word:string,score:number,context:string}>, summary: string}>}
+ */
+async function analyzeReviews(reviews) {
+    const res = await fetch("/api/analyze-reviews", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reviews: reviews })
+    });
+    if (!res.ok) {
+        const body = await res.json().catch(function () { return {}; });
+        throw new Error(body.error || ("API 요청 실패: " + res.status));
+    }
+    return res.json();
+}

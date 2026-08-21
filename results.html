@@ -120,7 +120,65 @@
 </button>
 </div>
 </div>
+<!-- 구글 리뷰 패널: 카드 클릭 시 펼쳐진다 (assets/app-reviews.js) -->
+<div data-field="review-panel" class="hidden border-t border-surface-container-highest px-card-padding pb-card-padding pt-stack-sm flex flex-col gap-stack-sm">
+<p data-field="review-loading" class="hidden text-body-md font-body-md text-on-surface-variant">리뷰를 불러오는 중...</p>
+<p data-field="review-not-found" class="hidden text-body-md font-body-md text-on-surface-variant">리뷰를 찾을 수 없습니다</p>
+<p data-field="review-no-location" class="hidden text-body-md font-body-md text-on-surface-variant">위치 정보 없음</p>
+<p data-field="review-error" class="hidden text-body-md font-body-md text-on-surface-variant">리뷰를 불러오지 못했습니다</p>
+<div data-field="review-content" class="hidden flex flex-col gap-stack-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-primary" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+<span data-field="review-rating" class="text-body-md font-body-md font-bold text-on-surface"></span>
+<span data-field="review-count" class="text-label-sm font-label-sm text-on-surface-variant"></span>
+</div>
+<div data-field="review-list" class="flex flex-col gap-stack-sm"></div>
+<a data-action="review-maps-link" target="_blank" rel="noopener" class="text-primary text-label-md font-label-md hover:underline">구글 맵에서 전체 리뷰 보기</a>
+</div>
+<!-- AI 리뷰 분석: 리뷰가 뜨면 자동으로 이어서 시작 (assets/app-ai-analysis.js) -->
+<div data-field="ai-panel" class="hidden border-t border-surface-container-highest pt-stack-sm flex flex-col gap-stack-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm text-primary" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">auto_awesome</span>
+<span class="text-label-md font-label-md text-on-surface font-bold">AI 리뷰 분석</span>
+</div>
+<p data-field="ai-loading" class="hidden text-body-md font-body-md text-on-surface-variant">AI가 분석하는 중....</p>
+<p data-field="ai-error" class="hidden text-body-md font-body-md text-on-surface-variant">AI 분석을 불러오지 못했습니다</p>
+<div data-field="ai-content" class="hidden flex flex-col gap-stack-md">
+<div>
+<div class="flex h-3 w-full rounded-full overflow-hidden bg-surface-container-highest" role="img" aria-label="긍정/보통/부정 비율">
+<div data-field="ai-sentiment-positive" class="h-full bg-[#2e7d32]"></div>
+<div data-field="ai-sentiment-neutral" class="h-full bg-[#f2b705]"></div>
+<div data-field="ai-sentiment-negative" class="h-full bg-[#c13515]"></div>
+</div>
+<div class="flex justify-between text-label-sm font-label-sm text-on-surface-variant mt-1">
+<span data-field="ai-sentiment-positive-label"></span>
+<span data-field="ai-sentiment-neutral-label"></span>
+<span data-field="ai-sentiment-negative-label"></span>
+</div>
+</div>
+<canvas data-field="ai-wordcloud" width="400" height="220" class="w-full h-[220px]"></canvas>
+<div class="cloud-bubble">
+<p data-field="ai-summary-text" class="text-body-md font-body-md text-on-surface"></p>
+</div>
+</div>
+</div>
+</div>
 </article>
+</template>
+
+<!-- 리뷰 1개 카드 템플릿 (assets/app-reviews.js가 review-list에 clone해서 채운다) -->
+<template id="review-item-template">
+<div class="border-b border-surface-container-highest last:border-0 pb-stack-sm last:pb-0">
+<div class="flex items-center justify-between">
+<span data-field="review-author" class="text-label-md font-label-md text-on-surface"></span>
+<span data-field="review-date" class="text-label-sm font-label-sm text-on-surface-variant"></span>
+</div>
+<div class="flex items-center gap-1 my-1">
+<span class="material-symbols-outlined text-sm text-primary" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+<span data-field="review-item-rating" class="text-label-sm font-label-sm text-on-surface-variant"></span>
+</div>
+<p data-field="review-text" class="text-body-md font-body-md text-on-surface-variant"></p>
+</div>
 </template>
 
 <!-- ===== 상태 3: 결과 없음 ===== -->
@@ -161,6 +219,9 @@
 <p class="text-label-sm font-label-sm text-outline">
             자료 제공: 카카오 로컬 API (Kakao Developers) · 정보가 실제와 다를 수 있습니다.
         </p>
+<p class="text-label-sm font-label-sm text-outline mt-1">
+            리뷰 제공: Google Places API · 리뷰 정보가 실제와 다를 수 있습니다.
+        </p>
 </footer>
 
 <!-- BottomNavBar -->
@@ -187,5 +248,8 @@
 <script src="assets/storage.js"></script>
 <script src="assets/mock-data.js"></script>
 <script src="assets/api.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/wordcloud@1.2.2/src/wordcloud2.js"></script>
+<script src="assets/app-reviews.js"></script>
+<script src="assets/app-ai-analysis.js"></script>
 <script src="assets/app-results.js"></script>
 </body></html>

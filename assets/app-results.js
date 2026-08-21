@@ -45,7 +45,8 @@
 
         const callBtn = node.querySelector("[data-action=call]");
         if (item.phone) {
-            callBtn.addEventListener("click", function () {
+            callBtn.addEventListener("click", function (e) {
+                e.stopPropagation();
                 window.location.href = "tel:" + item.phone;
             });
         } else {
@@ -54,7 +55,8 @@
         }
 
         const mapBtn = node.querySelector("[data-action=map]");
-        mapBtn.addEventListener("click", function () {
+        mapBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
             if (item.placeUrl) {
                 window.open(item.placeUrl, "_blank", "noopener");
             } else if (item.lat && item.lng) {
@@ -70,11 +72,17 @@
 
         const favBtn = node.querySelector("[data-action=favorite]");
         favBtn.setAttribute("aria-pressed", "false");
-        favBtn.addEventListener("click", function () {
+        favBtn.addEventListener("click", function (e) {
+            e.stopPropagation();
             const pressed = favBtn.getAttribute("aria-pressed") === "true";
             favBtn.setAttribute("aria-pressed", pressed ? "false" : "true");
             favBtn.querySelector(".material-symbols-outlined").style.fontVariationSettings =
                 pressed ? "'FILL' 0" : "'FILL' 1";
+        });
+
+        // 카드 본문 클릭 시 구글 리뷰 패널을 펼침/접힘 (assets/app-reviews.js)
+        node.addEventListener("click", function () {
+            toggleReviewPanel(node, item);
         });
 
         return node;
