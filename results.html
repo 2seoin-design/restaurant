@@ -17,9 +17,12 @@
 <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;" aria-hidden="true">arrow_back</span>
 </button>
 <h1 class="text-headline-md font-headline-md font-bold text-primary">검색 결과</h1>
+<div class="flex items-center gap-2">
+<div data-auth-slot></div>
 <button id="change-condition-btn" class="text-primary hover:opacity-80 transition-opacity active:scale-95 text-label-md font-label-md">
                 조건 변경
             </button>
+</div>
 </div>
 <div class="bg-surface-container-low px-container-margin py-3 flex justify-between items-center shadow-[0_1px_2px_rgba(0,0,0,0.05)] border-b border-surface-container-highest">
 <div class="flex items-center gap-2">
@@ -97,7 +100,7 @@
 <article class="bg-surface rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.08)] border border-surface-variant active:scale-[0.98] transition-transform duration-200">
 <div class="relative h-48 w-full bg-surface-container-highest">
 <img data-field="image" alt="" class="w-full h-full object-cover"/>
-<button data-action="favorite" class="absolute top-4 right-4 bg-white/80 p-2 rounded-full backdrop-blur-sm shadow-sm hover:scale-110 transition-transform" aria-label="즐겨찾기">
+<button data-action="favorite" class="absolute top-4 right-4 bg-white/80 p-2 rounded-full backdrop-blur-sm shadow-sm hover:scale-110 transition-transform" aria-label="찜하기">
 <span class="material-symbols-outlined text-secondary-container" style="font-variation-settings: 'FILL' 0;" aria-hidden="true">favorite</span>
 </button>
 </div>
@@ -244,6 +247,10 @@
 </a>
 </nav>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/auth.js"></script>
+<script src="assets/auth-ui.js"></script>
+<script src="assets/favorites.js"></script>
 <script src="assets/categories.js"></script>
 <script src="assets/storage.js"></script>
 <script src="assets/mock-data.js"></script>

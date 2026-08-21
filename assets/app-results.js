@@ -10,6 +10,12 @@
 
     function $(id) { return document.getElementById(id); }
 
+    function setFavState(favBtn, saved) {
+        favBtn.setAttribute("aria-pressed", saved ? "true" : "false");
+        favBtn.querySelector(".material-symbols-outlined").style.fontVariationSettings =
+            saved ? "'FILL' 1" : "'FILL' 0";
+    }
+
     function setResultsState(state) {
         ["loading", "list", "empty", "error"].forEach(function (s) {
             $("state-" + s).classList.toggle("hidden", s !== state);
@@ -71,13 +77,17 @@
         });
 
         const favBtn = node.querySelector("[data-action=favorite]");
-        favBtn.setAttribute("aria-pressed", "false");
+        setFavState(favBtn, false);
+        window.Favorites.isSaved(item.id).then(function (saved) {
+            setFavState(favBtn, saved);
+        });
         favBtn.addEventListener("click", function (e) {
             e.stopPropagation();
-            const pressed = favBtn.getAttribute("aria-pressed") === "true";
-            favBtn.setAttribute("aria-pressed", pressed ? "false" : "true");
-            favBtn.querySelector(".material-symbols-outlined").style.fontVariationSettings =
-                pressed ? "'FILL' 0" : "'FILL' 1";
+            favBtn.disabled = true;
+            window.Favorites.toggle(item).then(function (result) {
+                favBtn.disabled = false;
+                if (!result.error) setFavState(favBtn, result.saved);
+            });
         });
 
         // 카드 본문 클릭 시 구글 리뷰 패널을 펼침/접힘 (assets/app-reviews.js)

@@ -2,7 +2,7 @@
 <html lang="ko"><head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>오늘 뭐 먹지 - Home</title>
+<title>오늘 뭐 먹지 - 홈</title>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700;800&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet"/>
@@ -12,13 +12,26 @@
 <body class="bg-background text-on-background min-h-screen pb-[80px] md:pb-8">
 <!-- TopAppBar -->
 <header class="w-full sticky top-0 z-50 bg-surface dark:bg-surface-dim flex justify-between items-center px-container-margin py-base max-w-full">
-<button class="w-12 h-12 flex items-center justify-center text-primary dark:text-primary-fixed-dim hover:bg-primary/5 dark:hover:bg-primary-container/10 transition-colors rounded-full active:scale-98 transition-transform duration-200" aria-label="메뉴">
+<div class="relative">
+<button id="menu-btn" type="button" class="w-12 h-12 flex items-center justify-center text-primary dark:text-primary-fixed-dim hover:bg-primary/5 dark:hover:bg-primary-container/10 transition-colors rounded-full active:scale-98 transition-transform duration-200" aria-label="메뉴" aria-haspopup="true" aria-expanded="false">
 <span class="material-symbols-outlined" aria-hidden="true">menu</span>
 </button>
+<div id="menu-dropdown" class="hidden absolute left-0 top-full mt-2 w-48 bg-surface rounded-xl shadow-lg border border-outline-variant py-2 z-50">
+<a href="favorites.html" class="flex items-center gap-2 px-4 py-3 text-body-md font-body-md text-on-surface hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-lg" aria-hidden="true">favorite</span>
+                    찜 목록
+                </a>
+<div class="h-px bg-surface-container-highest mx-2 my-1"></div>
+<div id="menu-auth-row"></div>
+</div>
+</div>
 <h1 class="text-headline-md font-headline-md font-bold text-primary dark:text-primary-fixed-dim">오늘 뭐 먹지</h1>
+<div class="flex items-center gap-1">
+<div data-auth-slot></div>
 <button class="w-12 h-12 flex items-center justify-center text-primary dark:text-primary-fixed-dim hover:bg-primary/5 dark:hover:bg-primary-container/10 transition-colors rounded-full active:scale-98 transition-transform duration-200" aria-label="장바구니">
 <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
 </button>
+</div>
 </header>
 <!-- Main Content Area -->
 <main class="px-container-margin py-stack-md flex flex-col gap-stack-lg max-w-3xl mx-auto">
@@ -55,24 +68,28 @@
 <!-- Home (Active) -->
 <a href="index.html" class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim font-bold hover:text-primary-container dark:hover:text-primary-fixed-dim transition-all active:scale-95 duration-150 gap-1 w-16">
 <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">home</span>
-<span class="text-label-sm font-label-sm">Home</span>
+<span class="text-label-sm font-label-sm">홈</span>
 </a>
 <!-- Search -->
 <a href="#" class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:text-primary-container dark:hover:text-primary-fixed-dim transition-all active:scale-95 duration-150 gap-1 w-16">
 <span class="material-symbols-outlined" aria-hidden="true">search</span>
-<span class="text-label-sm font-label-sm">Search</span>
+<span class="text-label-sm font-label-sm">검색</span>
 </a>
 <!-- Favorites -->
-<a href="#" class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:text-primary-container dark:hover:text-primary-fixed-dim transition-all active:scale-95 duration-150 gap-1 w-16">
+<a href="favorites.html" class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:text-primary-container dark:hover:text-primary-fixed-dim transition-all active:scale-95 duration-150 gap-1 w-16">
 <span class="material-symbols-outlined" aria-hidden="true">favorite</span>
-<span class="text-label-sm font-label-sm">Favorites</span>
+<span class="text-label-sm font-label-sm">찜</span>
 </a>
 <!-- My Page -->
 <a href="#" class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline hover:text-primary-container dark:hover:text-primary-fixed-dim transition-all active:scale-95 duration-150 gap-1 w-16">
 <span class="material-symbols-outlined" aria-hidden="true">person</span>
-<span class="text-label-sm font-label-sm">My Page</span>
+<span class="text-label-sm font-label-sm">내 정보</span>
 </a>
 </nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/auth.js"></script>
+<script src="assets/auth-ui.js"></script>
+<script src="assets/app-menu.js"></script>
 <script src="assets/categories.js"></script>
 <script src="assets/storage.js"></script>
 <script src="assets/app-home.js"></script>

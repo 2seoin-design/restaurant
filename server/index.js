@@ -256,9 +256,15 @@ app.post("/api/analyze-reviews", async (req, res) => {
     }
 });
 
-app.listen(PORT, function () {
-    console.log("오늘 뭐 먹지 서버 실행 중: http://localhost:" + PORT);
-    if (!KAKAO_REST_API_KEY) {
-        console.log("(참고) .env에 KAKAO_REST_API_KEY가 비어 있어 /api/restaurants는 아직 500을 반환합니다.");
-    }
-});
+// 로컬 실행(`node server/index.js`)일 때만 리스닝한다.
+// Vercel 서버리스에서는 이 파일이 require만 되고 listen은 호출되지 않는다 (api/index.js 참고).
+if (require.main === module) {
+    app.listen(PORT, function () {
+        console.log("오늘 뭐 먹지 서버 실행 중: http://localhost:" + PORT);
+        if (!KAKAO_REST_API_KEY) {
+            console.log("(참고) .env에 KAKAO_REST_API_KEY가 비어 있어 /api/restaurants는 아직 500을 반환합니다.");
+        }
+    });
+}
+
+module.exports = app;
