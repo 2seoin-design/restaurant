@@ -60,9 +60,62 @@
 <button id="reset-btn" type="button" class="flex-1 h-[56px] rounded-xl border-2 border-primary text-primary font-bold text-label-md font-label-md flex items-center justify-center bg-surface hover:bg-primary/5 transition-colors">초기화</button>
 <button id="search-btn" type="button" class="flex-[2] h-[56px] rounded-xl bg-surface-variant text-on-surface-variant opacity-50 cursor-not-allowed font-bold text-label-md font-label-md flex items-center justify-center" disabled>맛집 찾기</button>
 </div>
+
+<!-- 인기 랭킹: 전체 사용자가 담은 횟수 기준 TOP 5. 로그인 여부와 무관하게 노출 -->
+<section id="popular-section" class="hidden flex flex-col gap-stack-sm mt-stack-lg">
+<h2 class="text-headline-md font-headline-md font-bold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" aria-hidden="true">local_fire_department</span>
+지금 인기 맛집 TOP 5
+</h2>
+<ol id="popular-list" class="flex flex-col gap-stack-sm">
+<!-- app-popular.js가 popular-item-template을 복제해 채운다 -->
+</ol>
+</section>
+
+<!-- 맞춤 추천: 로그인 + 담은 가게가 있을 때만 노출 (assets/app-recommend.js) -->
+<section id="recommend-section" class="hidden flex flex-col gap-stack-sm mt-stack-lg">
+<h2 class="text-headline-md font-headline-md font-bold text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" aria-hidden="true">auto_awesome</span>
+<span id="recommend-title-text"></span>
+</h2>
+<div id="recommend-list" class="grid grid-cols-1 md:grid-cols-2 gap-stack-sm">
+<!-- app-recommend.js가 recommend-card-template을 복제해 채운다 -->
+</div>
+</section>
+
 <!-- Footer Text -->
 <p class="text-center text-[10px] text-outline mt-stack-lg">자료 제공: 카카오 로컬 API (Kakao Developers)</p>
 </main>
+
+<!-- 인기 랭킹 아이템 템플릿 -->
+<template id="popular-item-template">
+<li class="flex items-center gap-stack-sm bg-surface rounded-xl border border-outline-variant px-4 py-3">
+<span data-field="rank" class="w-8 h-8 flex items-center justify-center rounded-full bg-primary text-on-primary font-bold text-label-md font-label-md shrink-0"></span>
+<span data-field="name" class="flex-1 text-body-md font-body-md text-on-surface truncate"></span>
+<span data-field="count" class="text-label-sm font-label-sm text-on-surface-variant shrink-0"></span>
+<button data-action="favorite" type="button" class="shrink-0 p-2 rounded-full hover:bg-surface-container-high transition-colors" aria-label="담기">
+<span class="material-symbols-outlined text-secondary-container" style="font-variation-settings: 'FILL' 0;" aria-hidden="true">favorite</span>
+</button>
+</li>
+</template>
+
+<!-- 맞춤 추천 카드 템플릿 -->
+<template id="recommend-card-template">
+<article class="bg-surface rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.08)] border border-surface-variant p-card-padding flex flex-col gap-stack-sm relative">
+<button data-action="favorite" type="button" class="absolute top-4 right-4 bg-white/80 p-2 rounded-full backdrop-blur-sm shadow-sm hover:scale-110 transition-transform" aria-label="담기">
+<span class="material-symbols-outlined text-secondary-container" style="font-variation-settings: 'FILL' 0;" aria-hidden="true">favorite</span>
+</button>
+<h3 data-field="name" class="text-headline-md font-headline-md text-on-surface pr-10"></h3>
+<span data-field="category" class="self-start bg-surface-container px-3 py-1 rounded-full text-label-sm font-label-sm text-on-surface-variant border border-outline-variant"></span>
+<div class="flex items-start gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm pt-1" aria-hidden="true">map</span>
+<p data-field="address" class="text-body-md font-body-md"></p>
+</div>
+<a data-action="map" href="#" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 bg-primary text-on-primary rounded-xl py-3 hover:bg-primary-container transition-colors font-label-md text-label-md mt-1">
+<span class="material-symbols-outlined text-sm" aria-hidden="true">map</span> 지도보기
+</a>
+</article>
+</template>
 <!-- BottomNavBar -->
 <nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 bg-surface dark:bg-surface-dim rounded-t-xl shadow-[0_-4px_12px_rgba(0,0,0,0.08)] md:hidden">
 <!-- Home (Active) -->
@@ -92,5 +145,9 @@
 <script src="assets/app-menu.js"></script>
 <script src="assets/categories.js"></script>
 <script src="assets/storage.js"></script>
+<script src="assets/api.js"></script>
+<script src="assets/favorites.js"></script>
 <script src="assets/app-home.js"></script>
+<script src="assets/app-popular.js"></script>
+<script src="assets/app-recommend.js"></script>
 </body></html>
