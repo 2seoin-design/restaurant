@@ -11,7 +11,7 @@
         CATEGORIES.forEach(function (cat) {
             const btn = document.createElement("button");
             btn.type = "button";
-            btn.className = "category-chip px-4 py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant text-label-md font-label-md hover:scale-105 transition-transform";
+            btn.className = "category-chip min-h-[44px] px-4 flex items-center justify-center rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant text-label-md font-label-md hover:scale-105 transition-transform";
             btn.setAttribute("role", "radio");
             btn.setAttribute("aria-checked", "false");
             btn.dataset.categoryId = cat.id;
@@ -85,9 +85,5 @@
         $("keyword-input").addEventListener("input", onKeywordInput);
         $("reset-btn").addEventListener("click", onResetClick);
         $("search-btn").addEventListener("click", onSearchClick);
-
-        window.Auth.onChange(function (user) {
-            $("mybag-btn").classList.toggle("hidden", !user);
-        });
     });
 })();
