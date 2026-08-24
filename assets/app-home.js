@@ -75,8 +75,12 @@
     function onSearchClick() {
         const selection = getCurrentSelection();
         if (!selection) return;
-        saveSelection(selection);
-        window.location.href = "results.html";
+        // 검색 상태는 URL 쿼리스트링으로 넘긴다 - results.html에서 뒤로가기/새로고침/
+        // 링크 공유를 해도 조건이 유지되게 하기 위함(sessionStorage는 그게 안 됨).
+        const params = new URLSearchParams();
+        if (selection.keyword) params.set("keyword", selection.keyword);
+        if (selection.categoryId) params.set("category", selection.categoryId);
+        window.location.href = "results.html?" + params.toString();
     }
 
     document.addEventListener("DOMContentLoaded", function () {

@@ -22,9 +22,25 @@
         });
     }
 
-    function goHome(clear) {
-        if (clear) clearSelection();
+    function goHome() {
         window.location.href = "index.html";
+    }
+
+    // 검색 상태(키워드/카테고리)를 URL 쿼리스트링에서 읽는다. sessionStorage 대신
+    // URL을 상태의 원천으로 둬야 뒤로가기/새로고침/링크 공유에서 조건이 유지된다.
+    function selectionFromUrl() {
+        const params = new URLSearchParams(window.location.search);
+        const keyword = params.get("keyword") || null;
+        const categoryId = params.get("category") || null;
+        if (!keyword && !categoryId) return null;
+
+        const categoryDef = CATEGORIES.find(function (c) { return c.id === categoryId; });
+        return {
+            keyword: keyword,
+            categoryId: categoryId,
+            categoryLabel: categoryDef ? categoryDef.label : null,
+            categoryQueryTerm: categoryDef ? (categoryDef.queryTerm || categoryDef.label) : null
+        };
     }
 
     function renderFilterSummary() {
@@ -49,33 +65,26 @@
         node.querySelector("[data-field=name]").textContent = item.name;
         node.querySelector("[data-field=category]").textContent = item.category;
         node.querySelector("[data-field=address]").textContent = item.address;
+        node.setAttribute("aria-label", item.name + " 상세 정보 보기");
 
         const callBtn = node.querySelector("[data-action=call]");
         if (item.phone) {
-            callBtn.addEventListener("click", function (e) {
-                e.stopPropagation();
-                window.location.href = "tel:" + item.phone;
-            });
+            callBtn.href = "tel:" + item.phone;
+            callBtn.addEventListener("click", function (e) { e.stopPropagation(); });
         } else {
             // 전화번호가 없는 응답도 있다 (PRD 5.4: "제공되는 경우"만 노출)
             callBtn.remove();
         }
 
         const mapBtn = node.querySelector("[data-action=map]");
-        mapBtn.addEventListener("click", function (e) {
-            e.stopPropagation();
-            if (item.placeUrl) {
-                window.open(item.placeUrl, "_blank", "noopener");
-            } else if (item.lat && item.lng) {
-                window.open(
-                    "https://map.kakao.com/link/map/" + encodeURIComponent(item.name) + "," + item.lat + "," + item.lng,
-                    "_blank", "noopener"
-                );
-            } else {
-                const query = encodeURIComponent(item.name + " " + item.address);
-                window.open("https://map.kakao.com/?q=" + query, "_blank", "noopener");
-            }
-        });
+        if (item.placeUrl) {
+            mapBtn.href = item.placeUrl;
+        } else if (item.lat && item.lng) {
+            mapBtn.href = "https://map.kakao.com/link/map/" + encodeURIComponent(item.name) + "," + item.lat + "," + item.lng;
+        } else {
+            mapBtn.href = "https://map.kakao.com/?q=" + encodeURIComponent(item.name + " " + item.address);
+        }
+        mapBtn.addEventListener("click", function (e) { e.stopPropagation(); });
 
         const favBtn = node.querySelector("[data-action=favorite]");
         setFavState(favBtn, false);
@@ -91,9 +100,14 @@
             });
         });
 
-        // 카드 본문 클릭 시 구글 리뷰 패널을 펼침/접힘 (assets/app-reviews.js)
-        node.addEventListener("click", function () {
-            toggleReviewPanel(node, item);
+        // 카드 본문 클릭(또는 Enter/Space) 시 구글 리뷰 패널을 펼침/접힘 (assets/app-reviews.js)
+        function onToggle() { toggleReviewPanel(node, item); }
+        node.addEventListener("click", onToggle);
+        node.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onToggle();
+            }
         });
 
         return node;
@@ -165,20 +179,16 @@
     }
 
     document.addEventListener("DOMContentLoaded", function () {
-        currentSelection = loadSelection();
+        currentSelection = selectionFromUrl();
         if (!currentSelection) {
-            goHome(false);
+            goHome();
             return;
         }
 
         renderFilterSummary();
 
-        $("back-btn").addEventListener("click", function () { goHome(true); });
-        $("back-to-condition-link").addEventListener("click", function (e) {
-            e.preventDefault();
-            goHome(true);
-        });
-        $("empty-reset-btn").addEventListener("click", function () { goHome(true); });
+        // 뒤로가기/조건 다시 선택/결과 없음 리셋은 전부 실제 <a href="index.html">라
+        // 브라우저 기본 동작(Ctrl/Cmd/가운데 클릭 새 탭 포함)에 맡기고 JS는 따로 안 붙인다.
         $("retry-btn").addEventListener("click", onRetryClick);
         $("load-more-btn").addEventListener("click", onLoadMoreClick);
 

@@ -3,6 +3,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>오늘 뭐 먹지 - 검색 결과</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700;800&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet"/>
 <script>document.fonts&&document.fonts.ready.then(function(){document.documentElement.classList.add("fonts-loaded");});setTimeout(function(){document.documentElement.classList.add("fonts-loaded");},1500);</script>
@@ -10,12 +12,13 @@
 <link rel="stylesheet" href="assets/styles.css"/>
 </head>
 <body class="bg-background text-on-background min-h-screen pb-[90px] md:pb-12 pt-[120px] font-sans antialiased">
+<a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-primary focus:text-on-primary focus:px-4 focus:py-2 focus:rounded-xl">본문으로 바로가기</a>
 <!-- TopAppBar & Filter Sub-bar (results/loading/empty/error 4개 상태에 공통) -->
 <header class="fixed top-0 w-full z-50">
 <div class="bg-surface shadow-sm flex justify-between items-center px-container-margin py-base w-full">
-<button id="back-btn" class="text-on-surface-variant hover:opacity-80 transition-opacity active:scale-95 flex items-center p-2 rounded-full hover:bg-surface-container" aria-label="뒤로가기">
+<a href="index.html" class="text-on-surface-variant hover:opacity-80 transition-opacity active:scale-95 flex items-center p-2 rounded-full hover:bg-surface-container" aria-label="뒤로가기">
 <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;" aria-hidden="true">arrow_back</span>
-</button>
+</a>
 <h1 class="text-headline-md font-headline-md font-bold text-primary">검색 결과</h1>
 <div class="flex items-center gap-2">
 <div data-auth-slot></div>
@@ -32,12 +35,13 @@
 </div>
 </header>
 
+<div id="main-content">
 <!-- ===== 상태 1: 로딩 ===== -->
 <section id="state-loading" class="hidden" aria-live="polite">
 <main class="px-container-margin">
 <div class="flex flex-col items-center justify-center py-stack-md animate-pulse">
 <div class="spinner-ring mb-4"></div>
-<p class="text-body-lg font-body-lg text-primary font-bold">맛집을 찾고 있어요...</p>
+<p class="text-body-lg font-body-lg text-primary font-bold">맛집을 찾고 있어요…</p>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-stack-md max-w-lg md:max-w-3xl lg:max-w-6xl mx-auto mt-base">
 <div class="bg-surface rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.08)] border border-surface-variant flex flex-col">
@@ -94,9 +98,9 @@
 
 <!-- 카드 1개 템플릿 (Stitch 결과 카드 마크업 그대로) -->
 <template id="card-template">
-<article class="bg-surface rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.08)] border border-surface-variant active:scale-[0.98] transition-transform duration-200">
+<article role="button" tabindex="0" aria-expanded="false" class="bg-surface rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.08)] border border-surface-variant active:scale-[0.98] transition-transform duration-200">
 <div class="relative h-48 w-full bg-surface-container-highest flex items-center justify-center">
-<img data-field="image" alt="" class="w-full h-full object-cover"/>
+<img data-field="image" alt="" width="400" height="192" class="w-full h-full object-cover"/>
 <div data-field="image-placeholder" class="flex flex-col items-center gap-1 text-on-surface-variant">
 <span class="material-symbols-outlined text-4xl" aria-hidden="true">restaurant</span>
 <span class="text-label-sm font-label-sm">사진 정보 없음</span>
@@ -107,8 +111,8 @@
 </div>
 <div class="p-card-padding flex flex-col gap-stack-sm">
 <div class="flex justify-between items-start">
-<h2 data-field="name" class="text-headline-md font-headline-md text-on-surface"></h2>
-<span data-field="category" class="bg-surface-container px-3 py-1 rounded-full text-label-sm font-label-sm text-on-surface-variant border border-outline-variant"></span>
+<h2 data-field="name" class="min-w-0 truncate text-headline-md font-headline-md text-on-surface"></h2>
+<span data-field="category" class="shrink-0 bg-surface-container px-3 py-1 rounded-full text-label-sm font-label-sm text-on-surface-variant border border-outline-variant"></span>
 </div>
 <div class="flex items-start gap-2 text-on-surface-variant">
 <span class="material-symbols-outlined text-sm pt-1" aria-hidden="true">map</span>
@@ -116,17 +120,17 @@
 </div>
 <div class="h-px bg-surface-container-highest w-full my-2"></div>
 <div class="flex gap-4">
-<button data-action="call" type="button" class="flex-1 bg-surface border-2 border-primary text-primary rounded-xl py-3 flex items-center justify-center gap-2 hover:bg-primary/5 transition-colors font-label-md text-label-md">
+<a data-action="call" class="flex-1 bg-surface border-2 border-primary text-primary rounded-xl py-3 flex items-center justify-center gap-2 hover:bg-primary/5 transition-colors font-label-md text-label-md">
 <span class="material-symbols-outlined text-sm" aria-hidden="true">call</span> 전화걸기
-</button>
-<button data-action="map" type="button" class="flex-1 bg-primary text-on-primary rounded-xl py-3 flex items-center justify-center gap-2 hover:bg-primary-container transition-colors font-label-md text-label-md">
+</a>
+<a data-action="map" target="_blank" rel="noopener" class="flex-1 bg-primary text-on-primary rounded-xl py-3 flex items-center justify-center gap-2 hover:bg-primary-container transition-colors font-label-md text-label-md">
 <span class="material-symbols-outlined text-sm" aria-hidden="true">map</span> 지도보기
-</button>
+</a>
 </div>
 </div>
 <!-- 구글 리뷰 패널: 카드 클릭 시 펼쳐진다 (assets/app-reviews.js) -->
-<div data-field="review-panel" class="hidden border-t border-surface-container-highest px-card-padding pb-card-padding pt-stack-sm flex flex-col gap-stack-sm">
-<p data-field="review-loading" class="hidden text-body-md font-body-md text-on-surface-variant">리뷰를 불러오는 중...</p>
+<div data-field="review-panel" aria-live="polite" class="hidden border-t border-surface-container-highest px-card-padding pb-card-padding pt-stack-sm flex flex-col gap-stack-sm">
+<p data-field="review-loading" class="hidden text-body-md font-body-md text-on-surface-variant">리뷰를 불러오는 중…</p>
 <p data-field="review-not-found" class="hidden text-body-md font-body-md text-on-surface-variant">리뷰를 찾을 수 없습니다</p>
 <p data-field="review-no-location" class="hidden text-body-md font-body-md text-on-surface-variant">위치 정보 없음</p>
 <p data-field="review-error" class="hidden text-body-md font-body-md text-on-surface-variant">리뷰를 불러오지 못했습니다</p>
@@ -145,7 +149,7 @@
 <span class="material-symbols-outlined text-sm text-primary" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">auto_awesome</span>
 <span class="text-label-md font-label-md text-on-surface font-bold">AI 리뷰 분석</span>
 </div>
-<p data-field="ai-loading" class="hidden text-body-md font-body-md text-on-surface-variant">AI가 분석하는 중....</p>
+<p data-field="ai-loading" class="hidden text-body-md font-body-md text-on-surface-variant">AI가 분석하는 중…</p>
 <p data-field="ai-error" class="hidden text-body-md font-body-md text-on-surface-variant">AI 분석을 불러오지 못했습니다</p>
 <div data-field="ai-content" class="hidden flex flex-col gap-stack-md">
 <div>
@@ -193,9 +197,9 @@
 </div>
 <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background mb-stack-sm">해당 조건의 식당이 없습니다</h2>
 <p class="font-body-md text-body-md text-on-surface-variant mb-stack-lg">다른 키워드나 카테고리를 선택해보세요</p>
-<button id="empty-reset-btn" type="button" class="bg-primary text-on-primary font-label-md text-label-md px-8 py-4 rounded-xl w-full max-w-[280px] shadow-[0_4px_12px_rgba(0,0,0,0.2)] active:scale-95 transition-all duration-200">
+<a id="empty-reset-btn" href="index.html" class="bg-primary text-on-primary font-label-md text-label-md px-8 py-4 rounded-xl w-full max-w-[280px] shadow-[0_4px_12px_rgba(0,0,0,0.2)] active:scale-95 transition-colors duration-200 inline-block">
             조건 다시 선택
-        </button>
+        </a>
 </main>
 </section>
 
@@ -211,12 +215,13 @@
 <p class="font-body-md text-body-md text-on-surface-variant text-center mb-stack-lg max-w-sm">
             네트워크 연결을 확인하고 다시 시도해주세요
         </p>
-<button id="retry-btn" type="button" class="flex items-center justify-center gap-2 bg-primary text-on-primary font-label-md text-label-md font-bold rounded-xl px-8 py-4 hover:opacity-90 active:scale-[0.98] transition-all shadow-[0_4px_12px_rgba(0,0,0,0.2)] mx-auto">
+<button id="retry-btn" type="button" class="flex items-center justify-center gap-2 bg-primary text-on-primary font-label-md text-label-md font-bold rounded-xl px-8 py-4 hover:opacity-90 active:scale-[0.98] transition-opacity shadow-[0_4px_12px_rgba(0,0,0,0.2)] mx-auto">
 <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
 <span>다시 시도</span>
 </button>
 </main>
 </section>
+</div>
 
 <!-- 출처 표기 (PRD 10절, 모든 상태에서 상시 노출) -->
 <footer class="mt-stack-lg mb-stack-md px-container-margin text-center pb-8">
@@ -229,20 +234,20 @@
 </footer>
 
 <!-- BottomNavBar -->
-<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 bg-surface rounded-t-xl shadow-[0_-4px_12px_rgba(0,0,0,0.08)] md:hidden">
-<a href="index.html" class="flex flex-col items-center justify-center gap-0.5 w-16 h-[52px] rounded-xl text-on-surface-variant hover:bg-surface-container-high transition-all active:scale-95 duration-150">
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pt-3 pb-safe bg-surface rounded-t-xl shadow-[0_-4px_12px_rgba(0,0,0,0.08)] md:hidden">
+<a href="index.html" class="flex flex-col items-center justify-center gap-0.5 w-16 h-[52px] rounded-xl text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-95 duration-150">
 <span class="material-symbols-outlined" aria-hidden="true">home</span>
 <span class="text-label-sm font-label-sm">홈</span>
 </a>
-<a href="index.html#popular-section" class="flex flex-col items-center justify-center gap-0.5 w-16 h-[52px] rounded-xl text-on-surface-variant hover:bg-surface-container-high transition-all active:scale-95 duration-150">
+<a href="index.html#popular-section" class="flex flex-col items-center justify-center gap-0.5 w-16 h-[52px] rounded-xl text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-95 duration-150">
 <span class="material-symbols-outlined" aria-hidden="true">local_fire_department</span>
 <span class="text-label-sm font-label-sm">인기</span>
 </a>
-<a href="index.html#recommend-section" class="flex flex-col items-center justify-center gap-0.5 w-16 h-[52px] rounded-xl text-on-surface-variant hover:bg-surface-container-high transition-all active:scale-95 duration-150">
+<a href="index.html#recommend-section" class="flex flex-col items-center justify-center gap-0.5 w-16 h-[52px] rounded-xl text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-95 duration-150">
 <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
 <span class="text-label-sm font-label-sm">추천</span>
 </a>
-<a href="favorites.html" class="flex flex-col items-center justify-center gap-0.5 w-16 h-[52px] rounded-xl text-on-surface-variant hover:bg-surface-container-high transition-all active:scale-95 duration-150">
+<a href="favorites.html" class="flex flex-col items-center justify-center gap-0.5 w-16 h-[52px] rounded-xl text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-95 duration-150">
 <span class="material-symbols-outlined" aria-hidden="true">favorite</span>
 <span class="text-label-sm font-label-sm">찜</span>
 </a>
@@ -252,9 +257,7 @@
 <script src="assets/auth.js"></script>
 <script src="assets/auth-ui.js"></script>
 <script src="assets/favorites.js"></script>
-<script src="assets/categories.js"></script>
-<script src="assets/storage.js"></script>
-<script src="assets/mock-data.js"></script>
+<script src="assets/categories.js"></script><script src="assets/mock-data.js"></script>
 <script src="assets/api.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/wordcloud@1.2.2/src/wordcloud2.js"></script>
 <script src="assets/app-reviews.js"></script>

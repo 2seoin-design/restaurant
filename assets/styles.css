@@ -16,8 +16,19 @@ body {
     -webkit-tap-highlight-color: transparent;
 }
 
+button, a {
+    touch-action: manipulation;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skeleton-shimmer, .spinner-ring {
+        animation: none;
+    }
+}
+
 .pb-safe {
-    padding-bottom: env(safe-area-inset-bottom);
+    /* 노치 없는 폰에서도 최소 여백은 남기고, 노치/홈 인디케이터가 있으면 그만큼 더 띄운다. */
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
 }
 
 /* 로딩 화면(results.html) 전용
@@ -55,7 +66,8 @@ body {
 button:focus-visible,
 a:focus-visible,
 select:focus-visible,
-input:focus-visible {
+input:focus-visible,
+[role="button"]:focus-visible {
     outline: none;
     box-shadow: 0 0 0 2px #ff385c, 0 0 0 4px rgba(255, 56, 92, 0.2);
 }

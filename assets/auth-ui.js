@@ -50,7 +50,7 @@
     function buildModal() {
         modalEl = el(
             '<div id="auth-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/40 px-4">' +
-            '<div class="w-full max-w-sm bg-surface rounded-xl shadow-lg p-6 flex flex-col gap-stack-md" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">' +
+            '<div class="w-full max-w-sm bg-surface rounded-xl shadow-lg p-6 flex flex-col gap-stack-md overscroll-contain" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">' +
             '<div class="flex justify-between items-center">' +
             '<h2 id="auth-modal-title" class="text-headline-md font-headline-md font-bold text-on-surface">로그인</h2>' +
             '<button type="button" data-close class="w-8 h-8 flex items-center justify-center text-on-surface-variant hover:bg-surface-variant/50 rounded-full transition-colors" aria-label="닫기">' +
@@ -61,7 +61,7 @@
             '<div data-error class="hidden text-body-md font-body-md text-red-600"></div>' +
             '<div class="flex flex-col gap-stack-sm">' +
             '<label class="text-label-md font-label-md text-on-surface" for="auth-email">이메일</label>' +
-            '<input id="auth-email" type="email" autocomplete="email" class="w-full h-[48px] px-4 rounded-xl bg-surface border border-outline-variant text-body-md font-body-md text-on-surface focus:border-primary focus:outline-none transition-colors"/>' +
+            '<input id="auth-email" type="email" autocomplete="email" spellcheck="false" class="w-full h-[48px] px-4 rounded-xl bg-surface border border-outline-variant text-body-md font-body-md text-on-surface focus:border-primary focus:outline-none transition-colors"/>' +
             "</div>" +
             '<div class="flex flex-col gap-stack-sm">' +
             '<label class="text-label-md font-label-md text-on-surface" for="auth-password">비밀번호</label>' +
@@ -97,7 +97,10 @@
         modalEl.querySelector("#auth-password").value = "";
         modalEl.classList.remove("hidden");
         modalEl.classList.add("flex");
-        modalEl.querySelector("#auth-email").focus();
+        // 모바일에서 모달이 열리자마자 키보드가 튀어나오면 방해되므로 데스크톱에서만 자동 포커스.
+        if (window.matchMedia("(min-width: 768px)").matches) {
+            modalEl.querySelector("#auth-email").focus();
+        }
     }
 
     function closeModal() {
@@ -112,24 +115,41 @@
         box.classList.toggle("hidden", !msg);
     }
 
-    function setBusy(busy) {
-        modalEl.querySelector("[data-signin]").disabled = busy;
-        modalEl.querySelector("[data-signup]").disabled = busy;
+    function setBusy(busy, mode) {
+        const signinBtn = modalEl.querySelector("[data-signin]");
+        const signupBtn = modalEl.querySelector("[data-signup]");
+        signinBtn.disabled = busy;
+        signupBtn.disabled = busy;
+        if (busy) {
+            (mode === "signup" ? signupBtn : signinBtn).textContent = mode === "signup" ? "처리 중…" : "로그인 중…";
+        } else {
+            signinBtn.textContent = "로그인";
+            signupBtn.textContent = "회원가입";
+        }
     }
 
     async function submit(mode) {
-        const email = modalEl.querySelector("#auth-email").value.trim();
-        const password = modalEl.querySelector("#auth-password").value;
-        if (!email || !password) {
-            showError("이메일과 비밀번호를 모두 입력해주세요.");
+        const emailInput = modalEl.querySelector("#auth-email");
+        const passwordInput = modalEl.querySelector("#auth-password");
+        const email = emailInput.value.trim();
+        const password = passwordInput.value;
+        if (!email) {
+            showError("이메일을 입력해주세요.");
+            emailInput.focus();
+            return;
+        }
+        if (!password) {
+            showError("비밀번호를 입력해주세요.");
+            passwordInput.focus();
             return;
         }
         showError("");
-        setBusy(true);
+        setBusy(true, mode);
         const result = mode === "signup" ? await window.Auth.signUp(email, password) : await window.Auth.signIn(email, password);
         setBusy(false);
         if (result.error) {
             showError(result.error);
+            emailInput.focus();
             return;
         }
         closeModal();

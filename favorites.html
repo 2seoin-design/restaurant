@@ -3,6 +3,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>오늘 뭐 먹지 - 찜한 맛집</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700;800&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet"/>
 <script>document.fonts&&document.fonts.ready.then(function(){document.documentElement.classList.add("fonts-loaded");});setTimeout(function(){document.documentElement.classList.add("fonts-loaded");},1500);</script>
@@ -10,6 +12,7 @@
 <link rel="stylesheet" href="assets/styles.css"/>
 </head>
 <body class="bg-background text-on-background min-h-screen pb-[90px] md:pb-12 pt-[80px] font-sans antialiased">
+<a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[100] focus:bg-primary focus:text-on-primary focus:px-4 focus:py-2 focus:rounded-xl">본문으로 바로가기</a>
 <header class="fixed top-0 w-full z-50 bg-surface shadow-sm flex justify-between items-center px-container-margin py-base">
 <a href="index.html" class="text-on-surface-variant hover:opacity-80 transition-opacity active:scale-95 flex items-center p-2 rounded-full hover:bg-surface-container" aria-label="홈으로">
 <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;" aria-hidden="true">arrow_back</span>
@@ -18,13 +21,14 @@
 <div data-auth-slot></div>
 </header>
 
+<div id="main-content">
 <!-- ===== 로그인 필요 ===== -->
 <section id="state-login-required" class="hidden" aria-live="polite">
 <main class="flex flex-col items-center justify-center px-container-margin py-stack-lg text-center max-w-lg mx-auto">
 <span class="material-symbols-outlined text-primary text-6xl mb-stack-md" aria-hidden="true">favorite</span>
 <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background mb-stack-sm">로그인이 필요해요</h2>
 <p class="font-body-md text-body-md text-on-surface-variant mb-stack-lg">찜한 맛집은 로그인한 회원만 볼 수 있어요.</p>
-<button id="login-required-btn" type="button" class="bg-primary text-on-primary font-label-md text-label-md px-8 py-4 rounded-xl w-full max-w-[280px] shadow-[0_4px_12px_rgba(0,0,0,0.2)] active:scale-95 transition-all duration-200">
+<button id="login-required-btn" type="button" class="bg-primary text-on-primary font-label-md text-label-md px-8 py-4 rounded-xl w-full max-w-[280px] shadow-[0_4px_12px_rgba(0,0,0,0.2)] active:scale-95 transition-colors duration-200">
                 로그인
             </button>
 </main>
@@ -50,15 +54,15 @@
 <template id="fav-card-template">
 <article class="bg-surface rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.08)] border border-surface-variant">
 <div class="relative h-48 w-full bg-surface-container-highest">
-<img data-field="image" alt="" class="w-full h-full object-cover"/>
+<img data-field="image" alt="" width="400" height="192" class="w-full h-full object-cover"/>
 <button data-action="remove" class="absolute top-4 right-4 bg-white/80 p-2 rounded-full backdrop-blur-sm shadow-sm hover:scale-110 transition-transform" aria-label="찜 해제">
 <span class="material-symbols-outlined text-secondary-container" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">favorite</span>
 </button>
 </div>
 <div class="p-card-padding flex flex-col gap-stack-sm">
 <div class="flex justify-between items-start">
-<h2 data-field="name" class="text-headline-md font-headline-md text-on-surface"></h2>
-<span data-field="category" class="bg-surface-container px-3 py-1 rounded-full text-label-sm font-label-sm text-on-surface-variant border border-outline-variant"></span>
+<h2 data-field="name" class="min-w-0 truncate text-headline-md font-headline-md text-on-surface"></h2>
+<span data-field="category" class="shrink-0 bg-surface-container px-3 py-1 rounded-full text-label-sm font-label-sm text-on-surface-variant border border-outline-variant"></span>
 </div>
 <div class="flex items-start gap-2 text-on-surface-variant">
 <span class="material-symbols-outlined text-sm pt-1" aria-hidden="true">map</span>
@@ -67,12 +71,12 @@
 <p data-field="date" class="text-label-sm font-label-sm text-outline"></p>
 <div class="h-px bg-surface-container-highest w-full my-2"></div>
 <div class="flex gap-4">
-<button data-action="call" type="button" class="flex-1 bg-surface border-2 border-primary text-primary rounded-xl py-3 flex items-center justify-center gap-2 hover:bg-primary/5 transition-colors font-label-md text-label-md">
+<a data-action="call" class="flex-1 bg-surface border-2 border-primary text-primary rounded-xl py-3 flex items-center justify-center gap-2 hover:bg-primary/5 transition-colors font-label-md text-label-md">
 <span class="material-symbols-outlined text-sm" aria-hidden="true">call</span> 전화걸기
-</button>
-<button data-action="map" type="button" class="flex-1 bg-primary text-on-primary rounded-xl py-3 flex items-center justify-center gap-2 hover:bg-primary-container transition-colors font-label-md text-label-md">
+</a>
+<a data-action="map" target="_blank" rel="noopener" class="flex-1 bg-primary text-on-primary rounded-xl py-3 flex items-center justify-center gap-2 hover:bg-primary-container transition-colors font-label-md text-label-md">
 <span class="material-symbols-outlined text-sm" aria-hidden="true">map</span> 지도보기
-</button>
+</a>
 </div>
 </div>
 </article>
@@ -84,27 +88,28 @@
 <span class="material-symbols-outlined text-outline text-6xl mb-stack-md" style="font-variation-settings: 'FILL' 0;" aria-hidden="true">favorite_border</span>
 <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background mb-stack-sm">아직 찜한 맛집이 없어요</h2>
 <p class="font-body-md text-body-md text-on-surface-variant mb-stack-lg">검색 결과에서 하트를 눌러 맛집을 저장해보세요.</p>
-<a href="index.html" class="bg-primary text-on-primary font-label-md text-label-md px-8 py-4 rounded-xl w-full max-w-[280px] shadow-[0_4px_12px_rgba(0,0,0,0.2)] active:scale-95 transition-all duration-200 inline-block">
+<a href="index.html" class="bg-primary text-on-primary font-label-md text-label-md px-8 py-4 rounded-xl w-full max-w-[280px] shadow-[0_4px_12px_rgba(0,0,0,0.2)] active:scale-95 transition-colors duration-200 inline-block">
                 맛집 찾으러 가기
             </a>
 </main>
 </section>
+</div>
 
 <!-- BottomNavBar -->
-<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 bg-surface rounded-t-xl shadow-[0_-4px_12px_rgba(0,0,0,0.08)] md:hidden">
-<a href="index.html" class="flex flex-col items-center justify-center gap-0.5 w-16 h-[52px] rounded-xl text-on-surface-variant hover:bg-surface-container-high transition-all active:scale-95 duration-150">
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pt-3 pb-safe bg-surface rounded-t-xl shadow-[0_-4px_12px_rgba(0,0,0,0.08)] md:hidden">
+<a href="index.html" class="flex flex-col items-center justify-center gap-0.5 w-16 h-[52px] rounded-xl text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-95 duration-150">
 <span class="material-symbols-outlined" aria-hidden="true">home</span>
 <span class="text-label-sm font-label-sm">홈</span>
 </a>
-<a href="index.html#popular-section" class="flex flex-col items-center justify-center gap-0.5 w-16 h-[52px] rounded-xl text-on-surface-variant hover:bg-surface-container-high transition-all active:scale-95 duration-150">
+<a href="index.html#popular-section" class="flex flex-col items-center justify-center gap-0.5 w-16 h-[52px] rounded-xl text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-95 duration-150">
 <span class="material-symbols-outlined" aria-hidden="true">local_fire_department</span>
 <span class="text-label-sm font-label-sm">인기</span>
 </a>
-<a href="index.html#recommend-section" class="flex flex-col items-center justify-center gap-0.5 w-16 h-[52px] rounded-xl text-on-surface-variant hover:bg-surface-container-high transition-all active:scale-95 duration-150">
+<a href="index.html#recommend-section" class="flex flex-col items-center justify-center gap-0.5 w-16 h-[52px] rounded-xl text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-95 duration-150">
 <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
 <span class="text-label-sm font-label-sm">추천</span>
 </a>
-<a href="favorites.html" class="flex flex-col items-center justify-center gap-0.5 w-16 h-[52px] rounded-xl bg-primary-fixed text-on-primary-fixed-variant transition-all active:scale-95 duration-150">
+<a href="favorites.html" class="flex flex-col items-center justify-center gap-0.5 w-16 h-[52px] rounded-xl bg-primary-fixed text-on-primary-fixed-variant transition-colors active:scale-95 duration-150">
 <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">favorite</span>
 <span class="text-label-sm font-label-sm font-bold">찜</span>
 </a>
