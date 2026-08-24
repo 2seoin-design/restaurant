@@ -53,7 +53,7 @@
         return !!data;
     }
 
-    // 찜 목록 페이지(favorites.html, mypage.html)가 쓰는 전체 목록 조회.
+    // 찜 목록 페이지(favorites.html)와 홈 화면(인기 랭킹/맞춤 추천)이 쓰는 전체 목록 조회.
     // user_id로 걸러내지 않아도 RLS가 본인 행만 돌려준다.
     async function list() {
         const user = window.Auth.getUser();
@@ -64,11 +64,5 @@
         return { items: data || [], error: error ? "잠시 후 다시 시도해주세요." : null };
     }
 
-    // 마이페이지 카드의 X 버튼처럼 토글 없이 바로 삭제할 때 사용.
-    async function remove(id) {
-        const { error } = await table().delete().eq("id", id);
-        return { error: error ? "잠시 후 다시 시도해주세요." : null };
-    }
-
-    window.Favorites = { toggle: toggle, isSaved: isSaved, list: list, remove: remove };
+    window.Favorites = { toggle: toggle, isSaved: isSaved, list: list };
 })();

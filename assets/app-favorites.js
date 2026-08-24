@@ -2,6 +2,11 @@
 (function () {
     function $(id) { return document.getElementById(id); }
 
+    function formatDate(iso) {
+        const d = new Date(iso);
+        return d.getFullYear() + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + String(d.getDate()).padStart(2, "0") + " 담음";
+    }
+
     function setState(state) {
         ["login-required", "loading", "list", "empty"].forEach(function (s) {
             $("state-" + s).classList.toggle("hidden", s !== state);
@@ -21,6 +26,7 @@
         node.querySelector("[data-field=name]").textContent = item.name;
         node.querySelector("[data-field=category]").textContent = item.category || "";
         node.querySelector("[data-field=address]").textContent = item.address || "";
+        node.querySelector("[data-field=date]").textContent = formatDate(item.created_at);
 
         const callBtn = node.querySelector("[data-action=call]");
         if (item.phone) {
