@@ -173,7 +173,6 @@
         renderFilterSummary();
 
         $("back-btn").addEventListener("click", function () { goHome(true); });
-        $("change-condition-btn").addEventListener("click", function () { goHome(true); });
         $("back-to-condition-link").addEventListener("click", function (e) {
             e.preventDefault();
             goHome(true);
