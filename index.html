@@ -3,10 +3,10 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>오늘 뭐 먹지 - 홈</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700;800&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet"/>
-<script src="assets/tailwind-config.js"></script>
+<script>document.fonts&&document.fonts.ready.then(function(){document.documentElement.classList.add("fonts-loaded");});setTimeout(function(){document.documentElement.classList.add("fonts-loaded");},1500);</script>
+<link rel="stylesheet" href="assets/tailwind-build.css"/>
 <link rel="stylesheet" href="assets/styles.css"/>
 </head>
 <body class="bg-background text-on-background min-h-screen pb-[80px] md:pb-8">
@@ -35,7 +35,7 @@
 <!-- Header Section -->
 <section class="flex flex-col gap-base">
 <h2 class="text-headline-lg-mobile font-headline-lg-mobile text-on-surface">어디서 식사하시나요?</h2>
-<p class="text-body-md font-body-md text-on-surface-variant">원하시는 지역과 메뉴를 선택해주세요.</p>
+<p class="text-body-md font-body-md text-on-surface-variant">키워드를 검색하거나 음식 카테고리를 선택해주세요.</p>
 </section>
 <!-- Form Section -->
 <section class="flex flex-col gap-stack-md">
@@ -53,9 +53,12 @@
 </div>
 </section>
 <!-- Action Buttons -->
-<div class="flex gap-gutter w-full mt-auto pt-stack-md">
+<div class="flex flex-col gap-stack-sm w-full mt-auto pt-stack-md">
+<div class="flex gap-gutter w-full">
 <button id="reset-btn" type="button" class="flex-1 h-[56px] rounded-xl border-2 border-primary text-primary font-bold text-label-md font-label-md flex items-center justify-center bg-surface hover:bg-primary/5 transition-colors">초기화</button>
 <button id="search-btn" type="button" class="flex-[2] h-[56px] rounded-xl bg-surface-variant text-on-surface-variant opacity-50 cursor-not-allowed font-bold text-label-md font-label-md flex items-center justify-center" disabled>맛집 찾기</button>
+</div>
+<p id="search-hint" class="text-center text-label-sm font-label-sm text-on-surface-variant">키워드를 입력하거나 카테고리를 선택하면 검색할 수 있어요</p>
 </div>
 
 <!-- 인기 랭킹: 전체 사용자가 담은 횟수 기준 TOP 5. 로그인 여부와 무관하게 노출 -->

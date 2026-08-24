@@ -41,8 +41,9 @@
         if (item.imageUrl) {
             img.src = item.imageUrl;
             img.alt = item.name;
+            node.querySelector("[data-field=image-placeholder]").remove();
         } else {
-            // 카카오 API 응답에는 이미지가 없다 - Stitch 디자인의 회색 placeholder(bg-surface-container-highest)만 남긴다.
+            // 카카오 API 응답에는 이미지가 없다 - 빈 회색 박스 대신 "사진 정보 없음" placeholder를 남긴다.
             img.remove();
         }
         node.querySelector("[data-field=name]").textContent = item.name;

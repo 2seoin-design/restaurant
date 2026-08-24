@@ -10,7 +10,7 @@
     async function toggle(item) {
         const user = window.Auth.getUser();
         if (!user) {
-            window.openAuthModal();
+            window.openAuthModal("찜하려면 로그인이 필요해요");
             return { saved: false, error: null };
         }
 

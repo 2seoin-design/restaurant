@@ -23,7 +23,7 @@
         const btn = el(
             '<button type="button" class="h-10 px-4 flex items-center justify-center text-primary dark:text-primary-fixed-dim font-bold text-label-md font-label-md rounded-full hover:bg-primary/5 dark:hover:bg-primary-container/10 transition-colors">로그인</button>'
         );
-        btn.addEventListener("click", openModal);
+        btn.addEventListener("click", function () { openModal(); });
         slot.appendChild(btn);
     }
 
@@ -57,6 +57,7 @@
             '<span class="material-symbols-outlined" aria-hidden="true">close</span>' +
             "</button>" +
             "</div>" +
+            '<p data-context class="hidden text-body-md font-body-md text-on-surface-variant"></p>' +
             '<div data-error class="hidden text-body-md font-body-md text-red-600"></div>' +
             '<div class="flex flex-col gap-stack-sm">' +
             '<label class="text-label-md font-label-md text-on-surface" for="auth-email">이메일</label>' +
@@ -86,9 +87,12 @@
         });
     }
 
-    function openModal() {
+    function openModal(contextMessage) {
         if (!modalEl) buildModal();
         showError("");
+        const context = modalEl.querySelector("[data-context]");
+        context.textContent = typeof contextMessage === "string" ? contextMessage : "";
+        context.classList.toggle("hidden", !context.textContent);
         modalEl.querySelector("#auth-email").value = "";
         modalEl.querySelector("#auth-password").value = "";
         modalEl.classList.remove("hidden");

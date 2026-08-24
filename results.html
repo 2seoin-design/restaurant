@@ -3,10 +3,10 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>오늘 뭐 먹지 - 검색 결과</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700;800&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet"/>
-<script src="assets/tailwind-config.js"></script>
+<script>document.fonts&&document.fonts.ready.then(function(){document.documentElement.classList.add("fonts-loaded");});setTimeout(function(){document.documentElement.classList.add("fonts-loaded");},1500);</script>
+<link rel="stylesheet" href="assets/tailwind-build.css"/>
 <link rel="stylesheet" href="assets/styles.css"/>
 </head>
 <body class="bg-background text-on-background min-h-screen pb-[90px] md:pb-12 pt-[120px] font-sans antialiased">
@@ -95,8 +95,12 @@
 <!-- 카드 1개 템플릿 (Stitch 결과 카드 마크업 그대로) -->
 <template id="card-template">
 <article class="bg-surface rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.08)] border border-surface-variant active:scale-[0.98] transition-transform duration-200">
-<div class="relative h-48 w-full bg-surface-container-highest">
+<div class="relative h-48 w-full bg-surface-container-highest flex items-center justify-center">
 <img data-field="image" alt="" class="w-full h-full object-cover"/>
+<div data-field="image-placeholder" class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-4xl" aria-hidden="true">restaurant</span>
+<span class="text-label-sm font-label-sm">사진 정보 없음</span>
+</div>
 <button data-action="favorite" class="absolute top-4 right-4 bg-white/80 p-2 rounded-full backdrop-blur-sm shadow-sm hover:scale-110 transition-transform" aria-label="찜하기">
 <span class="material-symbols-outlined text-secondary-container" style="font-variation-settings: 'FILL' 0;" aria-hidden="true">favorite</span>
 </button>

@@ -1,8 +1,9 @@
-// Stitch가 5개 화면(홈/검색결과/로딩/빈결과/에러)에 공통으로 삽입했던
-// tailwind.config 객체를 그대로 옮긴 것. 키 이름은 유지한 채 값만 Airbnb 스타일
-// (Rausch 레드/핑크 primary #FF385C, 거의 블랙에 가까운 텍스트, 옅은 회색 서피스,
-// 넉넉하게 둥근 필 형태 radius)로 교체했음.
-tailwind.config = {
+// 프로덕션에서 cdn.tailwindcss.com(Play CDN)을 쓰면 매 로드마다 런타임에 스타일을
+// 컴파일해서 초기 렌더가 느려지고, 콘솔에 "should not be used in production" 경고가 뜬다.
+// 이 파일 + `npm run build:css`로 assets/tailwind-build.css를 미리 빌드해 정적 파일로 서빙한다.
+// 색상/폰트/spacing 값은 예전 assets/tailwind-config.js(Play CDN용)에서 그대로 옮겼다.
+module.exports = {
+    content: ["./*.html", "./assets/**/*.js"],
     darkMode: "class",
     theme: {
         extend: {

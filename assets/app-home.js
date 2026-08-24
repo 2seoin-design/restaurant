@@ -59,6 +59,7 @@
         searchBtn.classList.toggle("bg-primary", ready);
         searchBtn.classList.toggle("text-on-primary", ready);
         searchBtn.classList.toggle("hover:bg-primary-container", ready);
+        $("search-hint").classList.toggle("hidden", ready);
     }
 
     function onResetClick() {
