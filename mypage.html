@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>오늘 뭐 먹지 - 맛집 주머니</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700;800&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet"/>
+<script src="assets/tailwind-config.js"></script>
+<link rel="stylesheet" href="assets/styles.css"/>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-[90px] md:pb-12 pt-[80px] font-sans antialiased">
+<header class="fixed top-0 w-full z-50 bg-surface shadow-sm flex justify-between items-center px-container-margin py-base">
+<a href="index.html" class="text-on-surface-variant hover:opacity-80 transition-opacity active:scale-95 flex items-center p-2 rounded-full hover:bg-surface-container" aria-label="홈으로">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;" aria-hidden="true">arrow_back</span>
+</a>
+<h1 class="text-headline-md font-headline-md font-bold text-primary">맛집 주머니</h1>
+<div data-auth-slot></div>
+</header>
+
+<!-- ===== 로그인 필요 ===== -->
+<section id="state-login-required" class="hidden" aria-live="polite">
+<main class="flex flex-col items-center justify-center px-container-margin py-stack-lg text-center max-w-lg mx-auto">
+<span class="material-symbols-outlined text-primary text-6xl mb-stack-md" aria-hidden="true">shopping_bag</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background mb-stack-sm">로그인이 필요해요</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-stack-lg">담은 맛집은 로그인한 회원만 볼 수 있어요.</p>
+<button id="login-required-btn" type="button" class="bg-primary text-on-primary font-label-md text-label-md px-8 py-4 rounded-xl w-full max-w-[280px] shadow-[0_4px_12px_rgba(0,0,0,0.2)] active:scale-95 transition-all duration-200">
+                로그인
+            </button>
+</main>
+</section>
+
+<!-- ===== 로딩 ===== -->
+<section id="state-loading" class="hidden" aria-live="polite">
+<main class="flex flex-col items-center justify-center py-stack-lg">
+<div class="spinner-ring"></div>
+</main>
+</section>
+
+<!-- ===== 목록 ===== -->
+<section id="state-list" class="hidden">
+<main class="px-container-margin flex flex-col gap-stack-md mx-auto mt-stack-md">
+<div id="bag-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-stack-md max-w-lg md:max-w-3xl lg:max-w-6xl mx-auto w-full">
+<!-- assets/app-mypage.js가 bag-card-template을 복제해 채운다 -->
+</div>
+</main>
+</section>
+
+<!-- 담은 맛집 카드 1개 템플릿 -->
+<template id="bag-card-template">
+<article class="bg-surface rounded-xl overflow-hidden shadow-[0_4px_12px_rgba(0,0,0,0.08)] border border-surface-variant p-card-padding flex flex-col gap-stack-sm relative">
+<button data-action="remove" class="absolute top-4 right-4 bg-surface-container p-1.5 rounded-full hover:bg-surface-container-high transition-colors" aria-label="목록에서 삭제">
+<span class="material-symbols-outlined text-on-surface-variant text-lg" aria-hidden="true">close</span>
+</button>
+<div class="flex justify-between items-start gap-2 pr-8">
+<h2 data-field="name" class="text-headline-md font-headline-md text-on-surface"></h2>
+</div>
+<span data-field="category" class="self-start bg-surface-container px-3 py-1 rounded-full text-label-sm font-label-sm text-on-surface-variant border border-outline-variant"></span>
+<div class="flex items-start gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm pt-1" aria-hidden="true">map</span>
+<p data-field="address" class="text-body-md font-body-md"></p>
+</div>
+<p data-field="date" class="text-label-sm font-label-sm text-outline"></p>
+<div class="h-px bg-surface-container-highest w-full my-1"></div>
+<a data-action="google-map" href="#" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 bg-surface border-2 border-primary text-primary rounded-xl py-3 hover:bg-primary/5 transition-colors font-label-md text-label-md">
+<span class="material-symbols-outlined text-sm" aria-hidden="true">travel_explore</span> 구글맵 보기
+            </a>
+</article>
+</template>
+
+<!-- ===== 담은 맛집 없음 ===== -->
+<section id="state-empty" class="hidden" aria-live="polite">
+<main class="flex flex-col items-center justify-center px-container-margin py-stack-lg text-center max-w-lg mx-auto">
+<span class="material-symbols-outlined text-outline text-6xl mb-stack-md" style="font-variation-settings: 'FILL' 0;" aria-hidden="true">shopping_bag</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-background mb-stack-sm">아직 담은 맛집이 없어요</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-stack-lg">검색하러 가볼까요?</p>
+<a href="index.html" class="bg-primary text-on-primary font-label-md text-label-md px-8 py-4 rounded-xl w-full max-w-[280px] shadow-[0_4px_12px_rgba(0,0,0,0.2)] active:scale-95 transition-all duration-200 inline-block">
+                맛집 찾으러 가기
+            </a>
+</main>
+</section>
+
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-safe pt-2 bg-surface shadow-[0_-4px_12px_0_rgba(0,0,0,0.08)] rounded-t-xl pb-4 md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high rounded-full active:scale-[0.98] transition-all duration-200" href="index.html">
+<span class="material-symbols-outlined text-2xl mb-1" style="font-variation-settings: 'FILL' 0;" aria-hidden="true">home</span>
+<span class="text-label-sm font-label-sm">홈</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high rounded-full active:scale-[0.98] transition-all duration-200" href="index.html">
+<span class="material-symbols-outlined text-2xl mb-1" style="font-variation-settings: 'FILL' 0;" aria-hidden="true">search</span>
+<span class="text-label-sm font-label-sm">검색</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-surface-container-high rounded-full active:scale-[0.98] transition-all duration-200" href="favorites.html">
+<span class="material-symbols-outlined text-2xl mb-1" style="font-variation-settings: 'FILL' 0;" aria-hidden="true">favorite</span>
+<span class="text-label-sm font-label-sm">찜</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 active:scale-[0.98] transition-all duration-200" href="mypage.html">
+<span class="material-symbols-outlined text-2xl mb-1" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">person</span>
+<span class="text-label-sm font-label-sm font-bold">내 정보</span>
+</a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/auth.js"></script>
+<script src="assets/auth-ui.js"></script>
+<script src="assets/favorites.js"></script>
+<script src="assets/app-mypage.js"></script>
+</body></html>

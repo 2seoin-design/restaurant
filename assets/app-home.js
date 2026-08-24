@@ -85,5 +85,9 @@
         $("keyword-input").addEventListener("input", onKeywordInput);
         $("reset-btn").addEventListener("click", onResetClick);
         $("search-btn").addEventListener("click", onSearchClick);
+
+        window.Auth.onChange(function (user) {
+            $("mybag-btn").classList.toggle("hidden", !user);
+        });
     });
 })();
